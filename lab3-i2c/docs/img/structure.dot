@@ -1,0 +1,21 @@
+digraph structure {
+  graph [rankdir=LR, fontname="Arial", dpi=200, pad=0.2, nodesep=0.35, compound=true];
+  node  [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f4f4f4"];
+  edge  [fontname="Arial", fontsize=8, arrowsize=0.6];
+  user [label="Користувацька\nлогіка\n(CPU / тестбенч)", fillcolor="#e6f2e6"];
+  subgraph cluster_top {
+    label="i2c_master"; fontsize=11; style="rounded"; color="#2b5d8a";
+    tx  [label="i2c_tx\nдільник SCL (QL/QH)\nFSM протоколу\nзсув адреси й даних", fillcolor="#eef4fb"];
+    rx  [label="i2c_rx\nсинхронізатори 2FF\nприйом байта\nбіт ACK", fillcolor="#eef4fb"];
+    buf [label="відкритий стік\nlow ? 0 : Z", shape=box, fillcolor="#fff3d6"];
+  }
+  bus [label="шина I2C\nSCL, SDA\n+ pull-up", shape=box, fillcolor="#fde8e8"];
+  user -> tx [label="cmd_go, cmd_addr,\ncmd_read, cmd_len,\nwr_byte"];
+  tx -> user [label="wr_take, busy,\ndone, nack"];
+  rx -> user [label="rd_byte,\nrd_valid"];
+  tx -> buf [label="scl_low,\nsda_low"];
+  buf -> bus [dir=both];
+  bus -> rx [label="SCL, SDA"];
+  rx -> tx [label="scl_s, sda_s,\nack_bit"];
+  tx -> rx [label="rx_begin, rx_strobe,\nrx_data_bit"];
+}

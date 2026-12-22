@@ -1,0 +1,29 @@
+digraph i2c_tx {
+  graph [rankdir=TB, nodesep=0.5, ranksep=0.45, fontname="Arial", dpi=200, pad=0.2];
+  node  [shape=box, style="rounded,filled", fillcolor="#eef4fb", color="#2b5d8a", fontname="Arial", fontsize=11];
+  edge  [fontname="Arial", fontsize=9, color="#444444", arrowsize=0.7];
+  S_IDLE [label=<<b>S_IDLE</b> (0)<br/><font point-size="9">SCL=1, SDA=1<br/>чекає cmd_go</font>>, fillcolor="#e6f2e6"];
+  S_START [label=<<b>S_START</b> (1)<br/><font point-size="9">SDA: 1→0 при SCL=1</font>>, fillcolor="#fff3d6"];
+  S_ADDR [label=<<b>S_ADDR</b> (2)<br/><font point-size="9">7 біт адреси + R/W<br/>bitn = 0..7</font>>, fillcolor="#eef4fb"];
+  S_AACK [label=<<b>S_AACK</b> (3)<br/><font point-size="9">SDA відпущено,<br/>знімаємо ACK веденого</font>>, fillcolor="#eef4fb"];
+  S_WRITE [label=<<b>S_WRITE</b> (4)<br/><font point-size="9">8 біт wr_byte<br/>(MSB першим)</font>>, fillcolor="#eef4fb"];
+  S_WACK [label=<<b>S_WACK</b> (5)<br/><font point-size="9">SDA відпущено,<br/>знімаємо ACK веденого</font>>, fillcolor="#eef4fb"];
+  S_READ [label=<<b>S_READ</b> (6)<br/><font point-size="9">SDA відпущено,<br/>i2c_rx зсуває біти</font>>, fillcolor="#eef4fb"];
+  S_MACK [label=<<b>S_MACK</b> (7)<br/><font point-size="9">майстер: ACK (left≠0)<br/>або NACK (left=0)</font>>, fillcolor="#eef4fb"];
+  S_STOP [label=<<b>S_STOP</b> (8)<br/><font point-size="9">SDA: 0→1 при SCL=1<br/>→ done</font>>, fillcolor="#fff3d6"];
+  S_IDLE -> S_START [label="cmd_go"];
+  S_START -> S_ADDR [label="кінець Q3"];
+  S_ADDR -> S_AACK [label="bitn = 7"];
+  S_AACK -> S_WRITE [label="ACK & left≠0 & W\n/ wr_take"];
+  S_AACK -> S_READ [label="ACK & left≠0 & R"];
+  S_AACK -> S_STOP [label="NACK або left = 0"];
+  S_WRITE -> S_WACK [label="bitn = 7"];
+  S_WACK -> S_WRITE [label="ACK & left≠0\n/ wr_take", constraint=false];
+  S_WACK -> S_STOP [label="NACK або left = 0"];
+  S_READ -> S_MACK [label="bitn = 7 / rd_valid"];
+  S_MACK -> S_READ [label="left≠0", constraint=false];
+  S_MACK -> S_STOP [label="left = 0"];
+  S_STOP -> S_IDLE [label="кінець Q3 / done", constraint=false];
+  { rank=same; S_WRITE; S_READ; }
+  { rank=same; S_WACK; S_MACK; }
+}
