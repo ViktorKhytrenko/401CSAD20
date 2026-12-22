@@ -1,0 +1,59 @@
+[*] Сесія GTKWave для лабораторної №3 (I2C Master).
+[*] Відкривати з папки lab3-i2c:  gtkwave sim/i2c_master.gtkw
+[*] Початковий вид -- транзакція запису в 0x48 (приблизно 230..730 мкс).
+[dumpfile] "build/i2c_12M_100k.vcd"
+[timestart] 230000000
+[size] 1600 800
+[pos] -1 -1
+*-19.000000 240000000
+[sst_width] 220
+[signals_width] 230
+[sst_expanded] 1
+@200
+-Керування
+@28
+i2c_master_tb.clk
+i2c_master_tb.rst_n
+i2c_master_tb.cmd_go
+@22
+i2c_master_tb.cmd_addr[6:0]
+@28
+i2c_master_tb.cmd_read
+@24
+i2c_master_tb.cmd_len[3:0]
+@200
+-Шина I2C
+@28
+i2c_master_tb.scl
+i2c_master_tb.sda
+i2c_master_tb.dut.u_tx.scl_low
+i2c_master_tb.dut.u_tx.sda_low
+i2c_master_tb.sensor.pull_sda
+i2c_master_tb.slowdev.pull_sda
+i2c_master_tb.slowdev.pull_scl
+@200
+-Автомат i2c_tx
+@2024
+^1 sim/i2c_state.flt
+i2c_master_tb.dut.u_tx.state[3:0]
+@24
+i2c_master_tb.dut.u_tx.quarter[1:0]
+i2c_master_tb.dut.u_tx.bitn[2:0]
+i2c_master_tb.dut.u_tx.left[3:0]
+@22
+i2c_master_tb.dut.u_tx.shreg[7:0]
+@200
+-Дані
+@22
+i2c_master_tb.wr_byte[7:0]
+@28
+i2c_master_tb.wr_take
+@22
+i2c_master_tb.rd_byte[7:0]
+@28
+i2c_master_tb.rd_valid
+i2c_master_tb.busy
+i2c_master_tb.done
+i2c_master_tb.nack
+[pattern_trace] 1
+[pattern_trace] 0
