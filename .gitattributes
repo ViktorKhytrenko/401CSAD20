@@ -1,0 +1,6 @@
+# Скрипти Windows мають зберігати CRLF (cmd.exe некоректно обробляє goto/мітки з LF),
+# а shell-скрипти — LF, інакше bash на Linux/macOS не запуститься.
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh  text eol=lf
+*     text=auto

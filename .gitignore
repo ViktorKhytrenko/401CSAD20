@@ -1,0 +1,28 @@
+# --- Python: віртуальне середовище та кеші ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- результати складання та локальних запусків ---
+build/
+dist/
+*.egg-info/
+*.log
+
+# --- секрети та локальні налаштування ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- IDE / ОС ---
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
