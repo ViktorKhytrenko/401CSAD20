@@ -1,0 +1,4 @@
+# Залежності для розробки і тестування (runtime-залежностей у застосунку немає).
+pytest>=8.0,<9
+# PyYAML потрібен tools/verify.py для розбору .github/workflows/ci.yml (перевірка C4).
+PyYAML>=6.0

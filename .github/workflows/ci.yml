@@ -1,0 +1,63 @@
+# Конвеєр CI для 401CSAD20 (Python, варіант 2).
+# Workflow лише готує інтерпретатор і викликає ci/ci.sh або ci/ci.cmd;
+# venv, pytest, складання dist/ і димовий запуск описані в цих скриптах.
+name: ci
+
+on:
+  push:
+    branches: [master, develop, "feature/**"]
+  pull_request:
+    branches: [master, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    name: hello / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v4
+
+      - name: Встановити Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Конвеєр (Linux, macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: bash ci/ci.sh
+
+      - name: Конвеєр (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: ci\ci.cmd
+
+      - name: Опублікувати виконувані файли
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hello-${{ runner.os }}
+          path: dist/
+          if-no-files-found: error
+
+      - name: Опублікувати звіт pytest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-${{ runner.os }}
+          path: build/reports/junit.xml
+          if-no-files-found: warn

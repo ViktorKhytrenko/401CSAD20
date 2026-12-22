@@ -1,0 +1,15 @@
+[project]
+name = "hello-app"
+version = "1.0.0"
+description = "Мінімальний кросплатформний Hello World на Python (ЛР1 АПКС, варіант 2)"
+requires-python = ">=3.10"
+authors = [{ name = "Хитренко Віктор Ярославович" }]
+
+[project.scripts]
+hello = "hello_app.cli:main"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
